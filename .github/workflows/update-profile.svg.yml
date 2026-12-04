@@ -2,7 +2,9 @@ name: Update Profile SVGs
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    # GitHub cron uses UTC. Nairobi (EAT) is UTC+3, so:
+    - cron: "47 2 * * *"   # 05:47 Nairobi - main run, done before 7:00
+    - cron: "23 21 * * *"  # 00:23 Nairobi - backup run in case the main one is late or dropped
   workflow_dispatch:
 
 permissions:
