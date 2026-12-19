@@ -13,9 +13,7 @@ import re
 import sys
 import zipfile
 
-from dateutil import relativedelta
 import requests
-
 
 # ---------------------------------------------------------------
 # Configuration
@@ -289,21 +287,14 @@ def count_repo_loc(owner, name):
 # ---------------------------------------------------------------
 
 def calculate_uptime(birthday):
-    """Time since the start date, e.g. '21 years, 7 months, 0 days'."""
+    """Days since the start date, e.g. '7,957 days'."""
     birth_date = datetime.datetime.strptime(birthday, "%Y-%m-%d").date()
 
-    uptime = relativedelta.relativedelta(
-        datetime.date.today(),
-        birth_date,
-    )
+    days = (datetime.date.today() - birth_date).days
 
-    return (
-        f"{uptime.years} years, "
-        f"{uptime.months} months, "
-        f"{uptime.days} days"
-    )
+    return f"{days:,} days"
 
-
+    
 def collect_live_stats():
     print("Fetching live GitHub statistics...")
 
