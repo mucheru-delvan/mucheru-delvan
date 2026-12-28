@@ -294,7 +294,7 @@ def calculate_uptime(birthday):
 
     return f"{days:,} days"
 
-    
+
 def collect_live_stats():
     print("Fetching live GitHub statistics...")
 
