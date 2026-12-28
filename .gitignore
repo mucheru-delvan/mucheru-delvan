@@ -44,4 +44,5 @@ __pycache__/
 *.pyc
 *.bak
 *.backup
-.env*.svg.save
+.env.*
+*.svg.save
